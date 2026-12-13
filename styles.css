@@ -287,7 +287,9 @@ button{font:inherit;color:inherit}
   border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5;
 }
 .sitefoot__title{font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:4px}
-.sitefoot__fine{margin-top:10px;font-size:11.5px;letter-spacing:.04em}
+.sitefoot__credit{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+.sitefoot__credit a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.sitefoot__fine{margin-top:8px;font-size:11.5px;letter-spacing:.04em}
 .sitefoot a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
 
 @media (min-width:600px){
@@ -298,4 +300,4 @@ button{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
-           }
+}
