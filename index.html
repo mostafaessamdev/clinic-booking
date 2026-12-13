@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F7F4EE" />
+<title>Lumen Dental Studio — online booking (demo)</title>
+<meta name="description" content="Demo booking app for a fictional dental clinic in Smouha, Alexandria. Pick a treatment, book a free slot, then open the staff view. Nothing is sent anywhere." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317140F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23F7F4EE' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="demostrip" role="note">
+  <span class="demostrip__tag">Demo</span>
+  <span>Fictional clinic, dummy numbers. Bookings are saved in this browser only.</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#/book" aria-label="Lumen Dental Studio — booking">
+      <span class="brand__mark" aria-hidden="true">L</span>
+      <span class="brand__text">
+        <span class="brand__name">Lumen</span>
+        <span class="brand__sub">Dental Studio</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab is-active" href="#/book" data-tab="book">Book</a>
+      <a class="tab" href="#/staff" data-tab="staff">Staff</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-book" class="view" aria-labelledby="bookTitle">
+    <div class="hero" id="hero">
+      <p class="eyebrow">Smouha &middot; Alexandria</p>
+      <h1 id="bookTitle">Dentist appointments that fit your day.</h1>
+      <p class="lede">Pick a treatment, take a free slot, get a reference in under a minute. Open Saturday to Thursday, 10:00 to 20:00.</p>
+      <ul class="facts">
+        <li><span class="facts__k">From</span><span class="facts__v">EGP 400</span></li>
+        <li><span class="facts__k">Slots</span><span class="facts__v">every 30 min</span></li>
+        <li><span class="facts__k">Call</span><a class="facts__v" href="tel:+201000000000">+20 100 000 0000</a></li>
+      </ul>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Booking progress">
+      <li data-step="1" class="is-current"><span>1</span> Service</li>
+      <li data-step="2"><span>2</span> Time</li>
+      <li data-step="3"><span>3</span> Details</li>
+      <li data-step="4"><span>4</span> Done</li>
+    </ol>
+
+    <div id="step1" class="panel">
+      <h2 class="panel__title" tabindex="-1">What do you need?</h2>
+      <div class="services" id="serviceList" role="radiogroup" aria-label="Treatments"></div>
+    </div>
+
+    <div id="step2" class="panel" hidden>
+      <h2 class="panel__title" tabindex="-1">Pick a time</h2>
+      <div class="days" id="dayList" role="tablist" aria-label="Days"></div>
+      <div id="slotArea"></div>
+    </div>
+
+    <div id="step3" class="panel" hidden>
+      <h2 class="panel__title" tabindex="-1">Your details</h2>
+      <div class="summary" id="summary"></div>
+      <form id="detailsForm" novalidate>
+        <label class="field">
+          <span class="field__label">Full name</span>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Nour Hassan" />
+        </label>
+        <label class="field">
+          <span class="field__label">Mobile number</span>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010 1234 5678" />
+          <span class="field__hint">Egyptian mobile. Only used for the WhatsApp confirmation.</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Anything we should know? <span class="field__opt">optional</span></span>
+          <textarea id="notes" name="notes" rows="2" placeholder="Pain on the left side when drinking cold water"></textarea>
+        </label>
+        <p class="formerror" id="formError" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <div id="step4" class="panel" hidden>
+      <h2 class="panel__title" tabindex="-1">You are booked</h2>
+      <div id="confirmCard"></div>
+    </div>
+  </section>
+
+  <section id="view-staff" class="view" hidden aria-labelledby="staffTitle">
+    <div class="hero hero--staff">
+      <p class="eyebrow">Front desk</p>
+      <h1 id="staffTitle">The day's list.</h1>
+      <p class="lede">Mark a patient as arrived, or cancel to free the slot for someone else. Changes show up on the booking side straight away.</p>
+    </div>
+    <div class="days days--staff" id="staffDays" role="tablist" aria-label="Day"></div>
+    <div class="stats" id="staffStats"></div>
+    <ul class="appts" id="apptList"></ul>
+    <div class="stafffoot">
+      <button class="btn btn--ghost" id="resetDemo" type="button">Reset demo data</button>
+      <p class="hint">Demo only. A real front desk would sit behind a login and text the patient automatically.</p>
+    </div>
+  </section>
+</main>
+
+<div class="actionbar" id="actionbar" hidden>
+  <button class="btn btn--back" id="backBtn" type="button" hidden>Back</button>
+  <div class="actionbar__meta" id="actionMeta"></div>
+  <button class="btn btn--primary" id="primaryBtn" type="button">Choose a time</button>
+</div>
+
+<footer class="sitefoot">
+  <p class="sitefoot__title">Lumen Dental Studio</p>
+  <p>A portfolio demo. The clinic, the address and the phone number are invented. No booking is sent anywhere: everything stays in your browser.</p>
+  <p class="sitefoot__fine"><a href="#/staff">Staff view</a> &middot; Demo build</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
